@@ -59,6 +59,31 @@
       text-align: center;
       white-space: nowrap;
     }
+
+    .loader {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 160px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .loader-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.2s ease-out;
+    }
+
+    .loader.hidden {
+      display: none;
+    }
     
   </style>
 </head>
@@ -82,11 +107,22 @@
   >
 
 
-    <div class="hint" slot="progress-bar"></div>
     <button slot="ar-button" class="ar-button">In AR ansehen</button>
   </model-viewer>
 
+  <div class="loader" id="loader"><div class="loader-fill" id="loaderFill"></div></div>
   <div class="hint">Ziehen zum Drehen · Scrollen zum Zoomen</div>
+
+  <script>
+    const mv = document.querySelector('model-viewer');
+    const loader = document.getElementById('loader');
+    const loaderFill = document.getElementById('loaderFill');
+    mv.addEventListener('progress', (event) => {
+      const pct = Math.round(event.detail.totalProgress * 100);
+      loaderFill.style.width = pct + '%';
+    });
+    mv.addEventListener('load', () => loader.classList.add('hidden'));
+  </script>
 
 </body>
 </html>
